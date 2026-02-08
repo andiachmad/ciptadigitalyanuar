@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+
+@source "../../node_modules/flowbite";
+
+/* TAMBAHKAN titik koma (;) di ujung sini */
+@plugin "flowbite/plugin"; 
+
+@theme {
+  /* ... */
+}
+:root{
+  --nav-height: 88px;
+
+  --font-ui: "Google Sans Flex", system-ui, -apple-system,
+              BlinkMacSystemFont, 'Segoe UI', Roboto,
+              Oxygen, Ubuntu, Cantarell, 'Open Sans',
+              'Helvetica Neue', sans-serif;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+  scroll-snap-type: none;
+}
+
+html, body {
+  font-family: var(--font-ui);
+  height: 100%;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  touch-action: pan-y;
+}
+
+*,
+*::before,
+*::after {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+
+.hero-heading{
+  @apply font-semibold tracking-[-0.01em] leading-[1.15];
+}
+
+img, picture, video, canvas, svg {
+  -webkit-user-drag: none;
+  user-select: none;
+  transform: translateZ(0);
+  will-change: auto;
+}
+
+a, button, [role="button"] {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0);
+}
+
+[data-scroll-container] {
+  -webkit-overflow-scrolling: touch;
+  contain: layout style paint;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (min-resolution: 120dpi) {
+  html {
+    text-rendering: optimizeLegibility;
+  }
+}
+
+.fixed, .sticky, [class*="fixed"], [class*="sticky"] {
+  will-change: transform;
+  transform: translateZ(0);
+  contain: layout style paint;
+}

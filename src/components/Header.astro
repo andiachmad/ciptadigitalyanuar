@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import CDY from '../assets/CDY-Logo.png';
+---
+<header
+  class="
+    fixed top-0 inset-x-0 z-[1000]
+    bg-neutral-primary border-b border-default
+  "
+  style="transform: translateZ(0); will-change: transform; contain: layout style paint;"
+>
+  <nav class="max-w-screen-xl mx-auto px-4 py-3 flex items-center justify-between">
+
+    <a href="/" class="flex items-center gap-3">
+      <Image
+        src={CDY}
+        width={128}
+        height={128}
+        class="h-10 w-auto"
+        loading="eager"
+        format="webp"
+        alt="Cipta Digital Yanuar"
+      />
+      <span class="text-lg font-semibold text-heading whitespace-nowrap">
+        Cipta Digital Yanuar
+      </span>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <li>
+        <a href="#hero" class="text-heading hover:text-brand transition-colors">
+          Home
+        </a>
+      </li>
+      <li>
+        <a href="#about" class="text-heading hover:text-brand transition-colors">
+          About
+        </a>
+      </li>
+      <li>
+        <a href="#services" class="text-heading hover:text-brand transition-colors">
+          Services
+        </a>
+      </li>
+      <li>
+        <a href="#clients" class="text-heading hover:text-brand transition-colors">
+          Clients
+        </a>
+      </li>
+      <li>
+        <a href="#contact" class="text-heading hover:text-brand transition-colors">
+          Contact
+        </a>
+      </li>
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="#contact"
+        class="
+          hidden md:inline-flex
+          items-center justify-center
+          px-4 py-2 rounded-md
+          bg-cyan-600 text-white
+          text-sm font-medium
+          hover:bg-cyan-700
+          transition-colors
+        "
+      >
+        Gmail Us
+      </a>
+
+      <button
+        type="button"
+        class="
+          md:hidden inline-flex items-center justify-center
+          w-10 h-10 rounded-lg
+          text-body hover:bg-neutral-secondary-soft
+          focus:outline-none focus:ring-2 focus:ring-brand
+        "
+        aria-label="Open Menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+  </nav>
+</header>

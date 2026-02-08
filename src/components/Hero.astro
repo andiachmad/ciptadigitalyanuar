@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+
+import hero from '../assets/HeroBgV7.jpg';
+---
+
+<section id="hero" class="relative min-h-screen scroll-mt-[72px]">
+
+  <div class="absolute inset-0 z-0" style="contain: layout style paint;">
+    <Image
+      src={hero}
+      alt="Professional Business Background"
+      class="w-full h-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      style="transform: translateZ(0); will-change: auto;"
+    />
+  </div>
+
+  <div class="absolute inset-0 z-10 bg-slate-950/30" style="transform: translateZ(0); contain: layout style paint;"></div>
+
+  <div
+    class="absolute inset-y-0 left-0 z-20 w-full md:w-2/3
+    bg-gradient-to-r
+    from-slate-950
+    via-slate-900/95
+    to-transparent"
+    style="transform: translateZ(0); contain: layout style paint;"
+  ></div>
+
+  <div class="relative z-30 min-h-screen flex items-center pt-16 md:pt-20">
+    <div class="container mx-auto px-6 md:px-12 lg:px-20">
+      <div class="max-w-2xl pl-0 md:pl-6 lg:pl-12">
+      
+        <h1 
+          class="
+            hero-heading 
+            text-4xl 
+            md:text-5xl 
+            lg:text-6xl 
+            text-white mb-8"
+        >
+        Solusi Pengadaan <br />
+        <span 
+          class="text-cyan-500"
+        >
+          & Jasa Profesional
+        </span>
+      </h1>
+
+      <p  class="text-lg text-slate-300 mb-8 leading-relaxed max-w-lg">
+        Melayani kebutuhan pengadaan dan jasa untuk sektor pemerintahan
+        maupun swasta dengan integritas, transparansi, dan kualitas terbaik.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a
+          href="#contact"
+          class="inline-flex items-center justify-center px-8 py-3.5 rounded-xl
+          bg-white text-slate-900 font-semibold
+          hover:bg-slate-100 transition-transform duration-200
+          hover:-translate-y-0.5 shadow-lg shadow-black/30"
+        >
+          Hubungi Kami →
+        </a>
+
+        <a
+          href="#services"
+          class="inline-flex items-center justify-center px-8 py-3.5 rounded-xl
+          border border-slate-500/40 text-slate-200
+          hover:border-cyan-400 hover:text-cyan-400
+          transition-colors duration-200"
+        >
+          What We Do ?
+        </a>
+      </div>
+
+      <div class="mt-12 flex gap-8 text-sm font-medium text-slate-400 border-t border-slate-700/50 pt-6">
+        <div>
+          <span class="block text-2xl font-bold text-white">50+</span>
+          Proyek Selesai
+        </div>
+        <div>
+          <span class="block text-2xl font-bold text-white">97.8%</span>
+          Kepuasan Klien
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
