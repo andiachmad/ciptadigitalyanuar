@@ -1,87 +1,59 @@
 @import "tailwindcss";
-@import "flowbite/src/themes/default";
-
-@source "../../node_modules/flowbite";
-
-/* TAMBAHKAN titik koma (;) di ujung sini */
-@plugin "flowbite/plugin"; 
 
 @theme {
-  /* ... */
-}
-:root{
-  --nav-height: 88px;
-
-  --font-ui: "Google Sans Flex", system-ui, -apple-system,
-              BlinkMacSystemFont, 'Segoe UI', Roboto,
-              Oxygen, Ubuntu, Cantarell, 'Open Sans',
-              'Helvetica Neue', sans-serif;
+  --font-sans: "Google Sans Flex", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-ink: #0b1526;
+  --color-mist: #f3f6f9;
+  --color-brand: #0e7490;
+  --color-brand-dark: #155e75;
+  --color-accent: #22d3ee;
 }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeSpeed;
-  scroll-snap-type: none;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-white font-sans text-[17px] leading-[1.6] text-ink;
+  }
+
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
 }
 
-html, body {
-  font-family: var(--font-ui);
-  height: 100%;
-  width: 100%;
-  -webkit-tap-highlight-color: transparent;
-  overflow-x: hidden;
-  touch-action: pan-y;
+@utility wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
 }
 
-*,
-*::before,
-*::after {
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+@utility section-y {
+  padding-block: clamp(72px, 9vw, 120px);
 }
 
-
-.hero-heading{
-  @apply font-semibold tracking-[-0.01em] leading-[1.15];
+@utility heading {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
-img, picture, video, canvas, svg {
-  -webkit-user-drag: none;
-  user-select: none;
-  transform: translateZ(0);
-  will-change: auto;
-}
-
-a, button, [role="button"] {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0);
-}
-
-[data-scroll-container] {
-  -webkit-overflow-scrolling: touch;
-  contain: layout style paint;
+@utility text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--color-brand);
+  &:hover { color: var(--color-brand-dark); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-@media (min-resolution: 120dpi) {
-  html {
-    text-rendering: optimizeLegibility;
-  }
-}
-
-.fixed, .sticky, [class*="fixed"], [class*="sticky"] {
-  will-change: transform;
-  transform: translateZ(0);
-  contain: layout style paint;
+  html { scroll-behavior: auto; }
 }

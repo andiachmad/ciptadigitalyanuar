@@ -1,0 +1,17 @@
+---
+import { faqs } from '../data/site';
+---
+
+<section id="tanya" class="wrap section-y flex flex-wrap gap-x-[72px] gap-y-10">
+  <h2 class="heading flex-[1_1_280px]">Pertanyaan umum</h2>
+  <div class="min-w-0 flex-[2_1_340px] border-b border-slate-300">
+    {
+      faqs.map((f, i) => (
+        <details open={i === 0} class="border-t border-slate-300">
+          <summary class="cursor-pointer py-5 text-[19px] font-semibold hover:text-brand">{f.q}</summary>
+          <p class="max-w-[620px] pb-6 text-slate-600">{f.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

@@ -1,13 +1,41 @@
-<footer class="bg-neutral-primary-soft border-t border-default">
-  <div class="mx-auto max-w-screen-xl px-6 py-6">
+---
+import { site } from '../data/site';
 
-    <div class="flex items-center justify-center">
+const contacts = [
+  { label: 'WhatsApp', value: site.whatsapp.label, href: site.whatsapp.href },
+  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+];
+---
 
-      <span class="text-sm text-body text-center">
-        © 2025 Cipta Digital Yanuar. All Rights Reserved.
-      </span>
-
+<footer id="kontak" class="bg-ink text-white">
+  <div class="wrap pt-[clamp(72px,8vw,112px)] pb-8">
+    <div class="flex flex-wrap items-center gap-x-[72px] gap-y-10">
+      <div class="min-w-0 flex-[1_1_320px]">
+        <h2 class="mb-4 text-[clamp(36px,4.6vw,56px)] leading-[1.08] font-semibold tracking-[-0.025em]">Mari bicara.</h2>
+        <p class="max-w-[400px] text-lg text-[#b6c2d1]">
+          Sampaikan kebutuhan Anda, atau kirim permintaan penawaran resmi lewat email.
+        </p>
+      </div>
+      <div class="min-w-0 flex-[1_1_340px] border-b border-slate-700">
+        {
+          contacts.map((c) => (
+            <a
+              href={c.href}
+              class="flex flex-wrap items-baseline gap-x-6 gap-y-0.5 border-t border-slate-700 py-[22px] hover:text-accent"
+            >
+              <span class="flex-[0_0_104px] text-base text-[#b6c2d1]">{c.label}</span>
+              <span class="min-w-0 flex-[1_1_300px] text-[clamp(18px,1.6vw,20px)] font-semibold wrap-anywhere">
+                {c.value}
+              </span>
+            </a>
+          ))
+        }
+      </div>
     </div>
-
+    <div class="mt-[clamp(64px,7vw,96px)] flex flex-wrap justify-between gap-x-8 gap-y-1.5 text-[15px] text-[#b6c2d1]">
+      <span>© {new Date().getFullYear()} {site.legalName}</span>
+      <span>{site.location}</span>
+      <span>NIB {site.nib}</span>
+    </div>
   </div>
 </footer>

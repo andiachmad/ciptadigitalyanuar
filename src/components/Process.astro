@@ -1,0 +1,25 @@
+---
+import { steps } from '../data/site';
+---
+
+<section id="tentang" class="wrap section-y flex flex-wrap gap-x-[72px] gap-y-10">
+  <div class="min-w-0 flex-[1_1_320px]">
+    <h2 class="heading">Alurnya jelas sejak awal</h2>
+    <p class="mt-4 max-w-[420px] text-lg text-slate-600">
+      Cipta Digital Yanuar berbasis di Banjarmasin, dengan kepatuhan hukum sebagai fondasi setiap pekerjaan.
+    </p>
+  </div>
+  <ol class="min-w-0 flex-[1_1_340px]">
+    {
+      steps.map((s, i) => (
+        <li class="flex gap-5 border-t border-slate-300 py-[22px]">
+          <span class="w-7 shrink-0 text-[22px] leading-[1.4] font-semibold text-brand">{i + 1}</span>
+          <div>
+            <h3 class="mb-0.5 text-xl font-semibold">{s.title}</h3>
+            <p class="text-slate-600">{s.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
