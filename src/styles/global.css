@@ -44,7 +44,7 @@
 }
 
 @utility heading {
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(30px, 3.2vw, 40px);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.02em;
