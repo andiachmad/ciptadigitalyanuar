@@ -4,7 +4,11 @@ import hero from '../assets/HeroBgV7.jpg';
 import { site } from '../data/site';
 ---
 
-<section id="beranda" class="relative isolate overflow-hidden bg-ink text-white">
+{/* Setinggi sisa layar di bawah header. svh dipakai agar tidak terpotong bilah alamat browser HP. */}
+<section
+  id="beranda"
+  class="relative isolate flex min-h-[calc(100svh-var(--header-height))] flex-col justify-center overflow-hidden bg-ink text-white"
+>
   <Image
     src={hero}
     alt=""
@@ -13,6 +17,7 @@ import { site } from '../data/site';
     quality={65}
     loading="eager"
     fetchpriority="high"
+    decoding="sync"
     class="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_60%]"
   />
   <div
@@ -20,11 +25,11 @@ import { site } from '../data/site';
   >
   </div>
 
-  <div class="wrap pt-[clamp(88px,13vw,168px)] pb-[clamp(72px,9vw,120px)]">
-    <h1 class="mb-6 max-w-[760px] text-[clamp(42px,6vw,76px)] leading-[1.06] font-semibold tracking-[-0.025em]">
+  <div class="wrap w-full pt-12 pb-24">
+    <h1 class="mb-[clamp(20px,3svh,32px)] text-[clamp(42px,min(6.4vw,13svh),112px)] leading-[1.04] font-semibold tracking-[-0.03em]">
       Solusi Pengadaan <span class="block text-accent">&amp; Jasa Profesional</span>
     </h1>
-    <p class="mb-9 max-w-[520px] text-[clamp(18px,1.7vw,21px)] text-[#dbe4ee]">
+    <p class="mb-[clamp(28px,4.5svh,48px)] max-w-[600px] text-[clamp(18px,1.5vw,24px)] text-[#dbe4ee]">
       Pengadaan furnitur dan perlengkapan kantor, serta pembuatan website resmi, untuk instansi pemerintah dan usaha
       swasta.
     </p>
@@ -43,4 +48,14 @@ import { site } from '../data/site';
       </a>
     </div>
   </div>
+
+  <a
+    href="#layanan"
+    aria-label="Gulir ke bagian layanan"
+    class="absolute bottom-6 left-1/2 hidden size-12 -translate-x-1/2 place-items-center rounded-full border border-white/45 hover:border-white hover:bg-white/10 [@media(min-height:600px)]:grid"
+  >
+    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 5v14M6 13l6 6 6-6"></path>
+    </svg>
+  </a>
 </section>
