@@ -7,23 +7,67 @@ const links = [
   { href: '#layanan', label: 'Layanan' },
   { href: '#tentang', label: 'Tentang' },
   { href: '#klien', label: 'Klien' },
+  { href: '#tanya', label: 'Pertanyaan' },
 ];
 ---
 
 <header class="sticky top-0 z-50 h-(--header-height) border-b border-slate-200 bg-white">
-  <nav aria-label="Utama" class="wrap flex h-full items-center justify-between gap-5">
-    <a href="/" class="flex min-h-11 items-center gap-3 text-lg font-semibold">
+  <nav aria-label="Utama" class="wrap flex h-full items-center justify-between gap-5 min-[821px]:grid min-[821px]:grid-cols-[1fr_auto_1fr]">
+    <a href="/" class="flex min-h-11 items-center gap-3 justify-self-start text-lg font-semibold">
       <Image src={logo} alt="" width={80} class="h-[38px] w-10 object-contain" loading="eager" />
       {site.name}
     </a>
-    <div class="hidden gap-8 text-[15px] font-medium text-slate-700 min-[821px]:flex">
-      {links.map((l) => <a href={l.href} class="hover:text-brand">{l.label}</a>)}
+    <div class="hidden gap-7 text-[15px] font-medium text-slate-700 min-[821px]:flex">
+      {links.map((l) => <a href={l.href} class="inline-flex min-h-11 items-center hover:text-brand">{l.label}</a>)}
     </div>
     <a
       href="#kontak"
-      class="inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-[15px] font-semibold text-white hover:bg-brand-dark"
+      class="inline-flex min-h-11 items-center justify-self-end rounded-lg bg-brand px-5 text-[15px] font-semibold text-white hover:bg-brand-dark"
     >
       Kontak
     </a>
   </nav>
 </header>
+
+<script>
+  // Menggulir ke bagian tujuan dan berhenti dengan isinya tepat di tengah layar.
+  // Bagian yang isinya lebih tinggi dari layar dimulai dari judulnya.
+  const header = document.querySelector('header')!;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function scrollToSection(target: HTMLElement, smooth: boolean) {
+    const top = header.offsetHeight;
+    const space = innerHeight - top;
+    const box = target.getBoundingClientRect();
+    const inner = target.querySelector<HTMLElement>('.wrap') ?? target;
+    const style = getComputedStyle(inner);
+    const paddingTop = parseFloat(style.paddingTop);
+    const content = box.height - paddingTop - parseFloat(style.paddingBottom);
+    const offset = content <= space ? (space - box.height) / 2 : Math.min(0, 24 - paddingTop);
+
+    scrollTo({
+      top: box.top + scrollY - top - offset,
+      behavior: smooth && !reduceMotion.matches ? 'smooth' : 'instant',
+    });
+  }
+
+  const sectionFrom = (hash: string) => (hash.length > 1 ? document.getElementById(hash.slice(1)) : null);
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    const target = link && sectionFrom(link.hash);
+    if (!link || !target) return;
+
+    e.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    scrollToSection(target, true);
+  });
+
+  addEventListener('load', () => {
+    const target = sectionFrom(location.hash);
+    if (target) scrollToSection(target, false);
+  });
+</script>

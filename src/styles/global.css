@@ -27,7 +27,11 @@
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
 
-  :focus-visible {
+  section:focus, footer:focus {
+    outline: none;
+  }
+
+  a:focus-visible, button:focus-visible, summary:focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 3px;
   }
