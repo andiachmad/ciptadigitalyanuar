@@ -3,6 +3,7 @@ import Office from './illustrations/Office.astro';
 import Website from './illustrations/Website.astro';
 import Workflow from './illustrations/Workflow.astro';
 import { site } from '../data/site';
+import { procurementPage, websitePage } from '../data/services';
 
 const digitalLink = site.calamitySpark
   ? { href: site.calamitySpark, label: 'Kunjungi Calamity Spark' }
@@ -11,6 +12,7 @@ const digitalLink = site.calamitySpark
 const services = [
   {
     id: 'pengadaan',
+    page: procurementPage.path,
     tab: 'Pengadaan',
     title: 'Pengadaan barang',
     text: 'Dibeli sesuai spesifikasi dan kebutuhan Anda.',
@@ -21,6 +23,7 @@ const services = [
   },
   {
     id: 'website',
+    page: websitePage.path,
     tab: 'Website',
     title: 'Website resmi',
     text: 'Dibangun oleh Calamity Spark, unit digital kami.',
@@ -31,6 +34,7 @@ const services = [
   },
   {
     id: 'sistem',
+    page: websitePage.path,
     tab: 'Sistem',
     title: 'Sistem internal',
     text: 'Alur kerja kantor yang sebelumnya manual, dipindahkan ke satu sistem.',
@@ -71,7 +75,7 @@ const services = [
           <div class="flex flex-wrap items-center gap-x-[clamp(40px,5vw,72px)] gap-y-9">
             <div class="min-w-0 flex-[4_1_300px]">
               <h3 class="mb-3 text-[clamp(25px,2.6vw,34px)] leading-[1.18] font-semibold tracking-[-0.015em]">
-                {s.title}
+                <a href={s.page} class="hover:text-brand">{s.title}</a>
               </h3>
               <p class="mb-5 text-lg text-slate-600">{s.text}</p>
               <ul class="mb-4">

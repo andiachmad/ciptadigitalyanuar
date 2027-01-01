@@ -4,8 +4,51 @@ import { getImage } from 'astro:assets';
 import hero from '../assets/HeroBgV7.jpg';
 import { site } from '../data/site';
 
-const title = `${site.name} | Pengadaan Barang & Pembuatan Website di Banjarmasin`;
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  schema?: object[];
+}
+
+const {
+  title = `${site.name} | Pengadaan & Website Banjarmasin`,
+  description = site.description,
+  path = '/',
+  schema = [],
+} = Astro.props;
+const url = new URL(path, site.url).href;
+
 const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 75 });
+
+const organization = {
+  '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  legalName: site.legalName,
+  url: `${site.url}/`,
+  logo: `${site.url}/favicon.png`,
+  description: site.description,
+  email: site.email,
+  telephone: '+' + site.whatsapp.href.split('/').pop(),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Banjarmasin',
+    addressRegion: 'Kalimantan Selatan',
+    addressCountry: 'ID',
+  },
+  identifier: { '@type': 'PropertyValue', name: 'NIB', value: site.nib },
+  subOrganization: { '@type': 'Organization', name: 'Calamity Spark' },
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  url: `${site.url}/`,
+  inLanguage: 'id',
+  publisher: { '@id': organization['@id'] },
+};
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, website, ...schema] });
 ---
 
 <!doctype html>
@@ -14,16 +57,21 @@ const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', f
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={site.description} />
-    <link rel="canonical" href={site.url + '/'} />
+    <meta name="description" content={description} />
+    {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
+    <link rel="canonical" href={url} />
     <link rel="icon" type="image/png" href="/favicon.png" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={site.description} />
-    <meta property="og:url" content={site.url + '/'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL(og.src, site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

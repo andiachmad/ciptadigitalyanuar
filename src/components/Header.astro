@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import logo from '../assets/CDY-Logo.png';
 import { site } from '../data/site';
 
+// Di luar beranda, menu kembali ke beranda lalu ke bagiannya.
+const home = Astro.url.pathname === '/' ? '' : '/';
 const links = [
   { href: '#layanan', label: 'Layanan' },
   { href: '#tentang', label: 'Tentang' },
@@ -18,7 +20,7 @@ const links = [
       {site.name}
     </a>
     <div class="hidden gap-7 text-[15px] font-medium text-slate-700 min-[821px]:flex">
-      {links.map((l) => <a href={l.href} class="inline-flex min-h-11 items-center hover:text-brand">{l.label}</a>)}
+      {links.map((l) => <a href={home + l.href} class="inline-flex min-h-11 items-center hover:text-brand">{l.label}</a>)}
     </div>
     <a
       href="#kontak"

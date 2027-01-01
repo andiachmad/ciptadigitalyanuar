@@ -7,6 +7,8 @@ export const site = {
   description:
     'Pengadaan furnitur dan perlengkapan kantor, serta pembuatan website resmi, untuk instansi pemerintah dan usaha swasta. Berbasis di Banjarmasin.',
   location: 'Banjarmasin, Kalimantan Selatan',
+  // Kode verifikasi Google Search Console, hanya isi atribut content-nya.
+  googleVerification: '',
   nib: '0309240027761',
   whatsapp: { label: '0812-5680-5739', href: 'https://wa.me/6281256805739' },
   email: 'andi.yanuar@ciptadigitalyanuar.com',
