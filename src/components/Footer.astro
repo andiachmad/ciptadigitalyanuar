@@ -8,9 +8,8 @@ const contacts = [
 ---
 
 <footer id="kontak" class="bg-ink text-white">
-  {/* Setinggi layar, supaya blok kontak bisa berhenti tepat di tengah walau ada di ujung halaman. */}
-  <div class="wrap grid min-h-[calc(100svh-var(--header-height))] grid-rows-[1fr_auto_1fr] py-8">
-    <div class="row-start-2 flex flex-wrap items-center gap-x-[72px] gap-y-10">
+  <div class="wrap pt-[clamp(72px,8vw,112px)] pb-8">
+    <div class="flex flex-wrap items-center gap-x-[72px] gap-y-10">
       <div class="min-w-0 flex-[1_1_320px]">
         <h2 class="mb-4 text-[clamp(32px,3.4vw,44px)] leading-[1.08] font-semibold tracking-[-0.025em]">Mari bicara.</h2>
         <p class="max-w-[400px] text-lg text-[#b6c2d1]">
@@ -33,7 +32,7 @@ const contacts = [
         }
       </div>
     </div>
-    <div class="row-start-3 flex flex-wrap justify-between self-end pt-12 gap-x-8 gap-y-1.5 text-[15px] text-[#b6c2d1]">
+    <div class="mt-[clamp(64px,7vw,96px)] flex flex-wrap justify-between gap-x-8 gap-y-1.5 text-[15px] text-[#b6c2d1]">
       <span>© {new Date().getFullYear()} {site.legalName}</span>
       <span>{site.location}</span>
       <span>NIB {site.nib}</span>
